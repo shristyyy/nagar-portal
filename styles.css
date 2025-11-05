@@ -1,0 +1,240 @@
+:root {
+    --accent: #0b72ff;
+    --muted: #ccc;
+    --bg: #0a0a0a;
+}
+
+/* ---------------- Body & Background ---------------- */
+body {
+    font-family: Inter, system-ui, Segoe UI, Helvetica, Arial;
+    background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)), url('night view.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    color: #fff;
+    position: relative;
+}
+
+/* Remove old overlay if present */
+body::before {
+    display: none;
+}
+
+/* ---------------- Header ---------------- */
+header {
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 2px 6px rgba(0,0,0,.5);
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #7ab8ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+}
+
+nav a {
+    margin-left: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 2px;
+}
+
+/* ---------------- Container & Grid ---------------- */
+.container {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 0 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
+}
+
+/* ---------------- Cards ---------------- */
+.card {
+    background: rgba(0, 0, 0, 0.6); /* dark translucent */
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(0,0,0,0.5);
+}
+
+/* ---------------- Typography ---------------- */
+.section-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.quick-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.quick {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px dashed rgba(255,255,255,0.3);
+    background: linear-gradient(180deg, rgba(11,114,255,.2), transparent);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quick:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(11,114,255,0.3);
+}
+
+/* ---------------- Forms ---------------- */
+form label {
+    display: block;
+    font-size: 13px;
+    margin-top: 8px;
+    color: #ccc;
+}
+
+input[type=text], textarea, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    margin-top: 6px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+input::placeholder, textarea::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(11,114,255,0.4);
+}
+
+/* ---------------- Notices & Items ---------------- */
+.notice {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.item {
+    border-bottom: 1px dashed rgba(255,255,255,0.2);
+    padding: 10px 0;
+}
+
+.muted {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+}
+
+/* ---------------- Table ---------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    text-align: left;
+    color: #fff;
+}
+
+.status {
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.pending { background: #ff9f00; color: #222; }
+.inprogress { background: #0b72ff; color: #fff; }
+.resolved { background: #0acb73; color: #fff; }
+
+/* ---------------- Footer ---------------- */
+footer {
+    margin: 28px auto;
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+}
+
+/* ---------------- Responsive ---------------- */
+@media(max-width:900px) {
+    .grid {
+        grid-template-columns:1fr;
+    }
+    .brand h1 { display:none; }
+}
+
+/* ---------------- Misc ---------------- */
+.admin-login {
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.small { font-size:12px; }
+.center { display:flex; align-items:center; justify-content:center; }
+.top-stats { display:flex; gap:12px; margin-top:8px; }
+.stat { flex:1; padding:10px; border-radius:10px; background: rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); }
+.btn-ghost { background:transparent; border:1px solid rgba(255,255,255,0.3); color:var(--accent); }
+
+.toast {
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#0b72ff;
+    color:white;
+    padding:12px 20px;
+    border-radius:8px;
+    opacity:0;
+    transition:0.3s;
+    z-index:9999;
+}
+
+#map { height:180px; width:100%; border-radius:8px; margin-top:10px; }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Nagarpalika — Demo Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">SN</div>
+      <div>
+        <div style="font-weight:800">Smart Nagarpalika</div>
+        <div class="muted" style="font-size:13px">Digital Services for Citizens</div>
+      </div>
+    </div>
+    <nav id="mainNav">
+      <a href="#" onclick="nav('home')">Home</a>
+      <a href="#" onclick="nav('services')">Services</a>
+      <a href="#" onclick="nav('complaints')">Complaints</a>
+      <a href="#" onclick="nav('notices')">Notices</a>
+      <a href="#" onclick="nav('contact')">Contact</a>
+      <span style="margin-left:14px"></span>
+      <button class="btn-ghost" onclick="showAdminLogin()">Admin</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="view"></div>
+  </main>
+
+  <footer>
+    Built for a student project — Smart Nagarpalika Demo • 
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
